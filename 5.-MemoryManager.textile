@@ -20,7 +20,7 @@ bq. Trying to call the A2Utils memorymanager without initializing the library wi
 ***
 
 *If you dont know what Preferences are here is a quick explanation:*
-_Its a persistent memory that retains informations even after closing the program and re opening it. It ask for a "key" and for the content of the said "key" and to retrieve the information you just have to get the key name and it will return the content you put before. If a key is called but does not exist it will return nothing by default. The informations are stored blank in an xml file *so avoid putting sensitive informations there without encrypting them!*_
+_Its a persistent memory that retains informations even after closing the program and re opening it. It ask for a "key" and for the content of the said "key" and to retrieve the information you just have to get the key name and it will return the content you put before. If a key is called but does not exist it will return nothing by default. The informations are plain in an xml file *so avoid putting sensitive informations there without encrypting them!*_
 
 ***
 Here is a few examples of how the MemoryManager can be used:
