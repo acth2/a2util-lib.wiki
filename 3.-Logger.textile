@@ -1,5 +1,7 @@
 This page will explain how to use the very simple Logger, once the library is initialized you can use the fr.acth2.a2util.logging.Logger class to print anything to the console. The text you print using this class will be registered in:
-<pre><code>System.getProperty("user.home") + "/." + name</code></pre>
+```java
+System.getProperty("user.home") + "/." + name
+```
 
 bq. Name being the first String argument in the A2Utils.setup function.
 The Logger will automatically detect repetitions and avoid printing them in the log file saying how many time it repeated.
@@ -12,3 +14,20 @@ To use the logger its very simple, you do not need to create any variable its al
 
 ***
 If you try to use the Logger without initializing the library first it will ignore your input and print:  *_The Logger is not initialized._*
+
+***
+Here is a list of example if you do not understand how to use it still:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.logging.Logger;
+
+public class Example {
+    public static void main(String[] args) {
+        A2Utils.setup("example-logger", args);
+
+        Logger.log("Hello world!");
+        Logger.err("I am error...");
+        Logger.debugLog("I only show myself when the program have the argument -debug!");
+    }
+}
+```
