@@ -1,0 +1,25 @@
+When the library is initialized with setup it ask for the arguments of the program. This is probably the easiest most dumbest thing about this library, this class tells you what arguments the program has been started with. It can be very easily used with public boolean hasArg(String arg), like a lot of other features of this library its initialized on the setup and have a getter in A2Utils. Here examples of it:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.logging.Logger;
+
+public class ArgumentsTest {
+    public static void main(String[] args) {
+        A2Utils.setup("test-arguments", args);
+
+        if (A2Utils.getProgramArguments().hasArg("test0")) {
+            System.out.println("test0");
+        }
+
+        if (A2Utils.getProgramArguments().hasArg("test1")) {
+            System.out.println("test1");
+        }
+
+        if (A2Utils.getProgramArguments().hasArg("debug")) {
+            Logger.debugLog("test2");
+        }
+    }
+}
+```
+
+bq. The user can start the program with the argument -debug --debug or even only debug it will still be A2Utils.getProgramArguments().hasArg("debug") without - on the String arguments to detect them!
