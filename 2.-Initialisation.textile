@@ -3,14 +3,26 @@ Almost every element of the library is in the main class A2Utils. **But to be ab
 To initialize the library, you need to call:
 
 ```java
-fr.acth2.a2util.A2Utils.setup(String name, String[] args, boolean loadLaF, boolean whiteMode);
+import fr.acth2.a2util.A2Utils;
+
+public class Example {
+    public static void main(String[] args) {
+        boolean loadLaF = false, whiteMode = false;
+        A2Utils.setup("example", args, initLaF, whiteMode);
+    }
+}
 ```
 
-*You can alternatively call:*
+You can alternatively call setup with:
 
 ```java
-fr.acth2.a2util.A2Utils.setup(String name, String[] args);
+import fr.acth2.a2util.A2Utils;
+
+public class Example {
+    public static void main(String[] args) {
+        A2Utils.setup("example", args);
+    }
+}
 ```
 
-***
-This is the only thing to do.
+bq. The unspecified arguments will be set to false by default.
