@@ -1,0 +1,16 @@
+Almost every element of the library is in the main class A2Utils. **But to be able to use them, you need to initialize it first.**
+
+To initialize the library, you need to call:
+
+```java
+fr.acth2.a2util.A2Utils.setup(String name, String[] args, boolean loadLaF, boolean whiteMode);
+```
+
+*You can alternatively call:*
+
+```java
+fr.acth2.a2util.A2Utils.setup(String name, String[] args);
+```
+
+***
+This is the only thing to do.
