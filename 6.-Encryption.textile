@@ -1,0 +1,48 @@
+There is two class for RSA-Encryption, the class Encryption which contains the function encrypt and decrypt which give away pretty easily what they do and there is also the class KeyGenerator which generate a public and private RSA key of the size you want (by default RSA-2048) and store them using MemoryManager.
+
+To create the keys / load them simply initialize the class KeyGenerator and it will generate a new pair if no keys exist or load the existing one in the MemoryManager. *The keys are stored in plain base64 in the memory manager beware of that information.*
+
+The second class is Encryption that contains theses two functions:
+```java
+public class Encryption {
+    public static String encrypt(String message, PublicKey publicKey) throws Exception {
+        Cipher cipher = Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
+        cipher.init(Cipher.ENCRYPT_MODE, publicKey);
+        byte[] encrypted = cipher.doFinal(message.getBytes(StandardCharsets.UTF_8));
+
+        return Base64.getEncoder().encodeToString(encrypted);
+    }
+
+    public static String decrypt(String encryptedMessage, PrivateKey privateKey) throws Exception {
+        Cipher cipher = Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
+        cipher.init(Cipher.DECRYPT_MODE, privateKey);
+        byte[] decrypted = cipher.doFinal(Base64.getDecoder().decode(encryptedMessage));
+
+        return new String(decrypted, StandardCharsets.UTF_8);
+    }
+}
+```
+
+Below is an example of the utilization of theses two classes:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.encryptions.Encryption;
+import fr.acth2.a2util.encryptions.KeyGenerator;
+import fr.acth2.a2util.logging.Logger;
+
+public class EncryptionTest {
+    public static void main(String[] args) throws Exception {
+        A2Utils.setup("test-encryption", args);
+        KeyGenerator keyGenerator = new KeyGenerator();
+
+        String plain_text = "Hello, im plain text!";
+
+        String encrypted_text = Encryption.encrypt(plain_text, keyGenerator.getPublicKey());
+        String decrypted_text = Encryption.decrypt(encrypted_text, keyGenerator.getPrivateKey());
+
+        Logger.log("Original text: " + plain_text);
+        Logger.log("Encrypted text: " + encrypted_text);
+        Logger.log("Decrypted text: " + decrypted_text);
+    }
+}
+```
