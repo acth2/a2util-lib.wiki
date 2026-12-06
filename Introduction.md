@@ -1,1 +1,1 @@
-Welcome to the wiki, to know how to use it go from top to bottom on the right panel and you should do fine..
+Welcome to the wiki, to know how to use the library you should go from top to bottom on the right panel and you should do fine..
