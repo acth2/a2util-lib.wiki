@@ -1,0 +1,26 @@
+The MemoryManager class is simply a regular java Preferences with the name you initialized the library with. The memorymanager is used by other elements of the program such as A2TextField to register what the last input and set it back automatically. When the library is initialized a MemoryManager is created for you and can be called with a static getter. You can create your own custom MemoryManager if you need another one that is not the name you choose on the setup(), here a basic example:
+```java
+import fr.acth2.a2util.A2Utils.*;
+
+public class Example {
+    public static void main(String[] args) {
+        A2Utils.setup("example-logger", args);
+        
+        //MemoryManager example-logger:
+        A2Utils.getMemoryManager();
+        
+        //You can also create your own MemoryManager if you want:
+        MemoryManager customMM = new MemoryManager("custom-memory-manager");
+    }
+}
+```
+
+bq. Trying to call the A2Utils memorymanager without initializing the library will result with an obvious NullPointerException.
+
+***
+
+*If you dont know what Preferences are here is a quick explanation:*
+_Its a persistent memory that retains informations even after closing the program and re opening it. It ask for a "key" and for the content of the said "key" and to retrieve the information you just have to get the key name and it will return the content you put before. The informations are stored blank in an xml file. *So avoid putting sensitive informations there without encrypting them!*_
+
+***
+
