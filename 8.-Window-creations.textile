@@ -1,0 +1,85 @@
+This page will explain how to create windows using A2Utils. *You firstly need to initialize the library first*.
+The creation of a window need an annotation called Window and to be extend to the class A2Window like this
+
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.window.A2Window;
+import fr.acth2.a2util.window.Window;
+import fr.acth2.a2util.window.WindowType;
+
+import javax.swing.*;
+import java.awt.*;
+
+
+@Window(name = "test", width = 800, height = 600)
+public class AnnotationTest extends A2Window {
+    public AnnotationTest() {
+        JLabel l = new JLabel("test");
+        setResizable(false);
+        setLayout(new FlowLayout());
+        add(l);
+    }
+
+    public static void main(String[] args) {
+        A2Utils.setup("test", args, true, false);
+
+        AnnotationTest test = new AnnotationTest();
+        test.showWindow();
+    }
+}
+```
+
+bq. name will be the window name and can be changed, width and height explain itself.
+
+
+***
+
+You can also choose a preset from the enum WindowType
+* NORMAL for regular windows
+* SUBWINDOW for subwindows such as settings panels etc..
+* POPUP for messages sur as an About pane.
+
+You can choose the WindowType like that:
+
+***
+
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.window.A2Window;
+import fr.acth2.a2util.window.Window;
+import fr.acth2.a2util.window.WindowType;
+
+import javax.swing.*;
+import java.awt.*;
+
+//                                              \/ WindowType added.
+@Window(name = "test", width = -1, height = -1, type = WindowType.NORMAL)
+public class AnnotationTest extends A2Window {
+    public AnnotationTest() {
+        JLabel l = new JLabel("test");
+        setResizable(false);
+        setLayout(new FlowLayout());
+        add(l);
+    }
+
+    public static void main(String[] args) {
+        A2Utils.setup("test", args, true, false);
+
+        AnnotationTest test = new AnnotationTest();
+        test.showWindow();
+    }
+}
+```
+
+bq. width and height is set to -1 to take the WindowType size but you can still specify a custom size to the window.
+By default the windows are not resizable and the layout is set to null so its coordinate based.
+
+***
+_You can then add elements like a regular JFrame using the add function._
+Now lets talk about the elements added in the library, there is at that time four of them being:
+# A2TextField: You can add a gray text when the textfield is empty to tell what it does and map a key that register inputs.
+# A2PasswordField: The same as A2TextField without the input registration logic and hide the input replacing them with '*'
+# A2Label: A regular JLabel with premade function to easily change the font, size, etc..
+# A2CheckBox: Like A2TextField it ask for a memory key and will remember if it was checked automatically at start.
+
+bq. They are still regular Swing elements and are used the same.
