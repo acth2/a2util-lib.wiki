@@ -82,4 +82,5 @@ Now lets talk about the elements added in the library, there is at that time fou
 # A2Label: A regular JLabel with premade function to easily change the font, size, etc..
 # A2CheckBox: Like A2TextField it ask for a memory key and will remember if it was checked automatically at start.
 
-bq. They are still regular Swing elements and are used the same.
+bq. They are still regular Swing elements and are utilized like every other Swing utilities,
+with .add();
