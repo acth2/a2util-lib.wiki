@@ -1,4 +1,4 @@
-When the library is initialized with setup it ask for the arguments of the program. This is probably the easiest most dumbest thing about this library, this class tells you what arguments the program has been started with. It can be very easily used with public boolean hasArg(String arg), like a lot of other features of this library its initialized on the setup and have a getter in A2Utils. Here examples of it:
+When the library is initialized with setup it ask for the arguments of the program. This is probably the easiest most dumbest thing about this library, this class tells you what arguments the program has been started with. It can be very easily used with public boolean hasArg(String arg), like a lot of other features of this library its initialized on the setup and have a static getter in A2Utils. Here examples of it:
 ```java
 import fr.acth2.a2util.A2Utils;
 import fr.acth2.a2util.logging.Logger;
