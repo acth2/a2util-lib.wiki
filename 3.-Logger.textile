@@ -8,7 +8,7 @@ The Logger will automatically detect repetitions and avoid printing them in the 
 
 ***
 To use the logger its very simple, you do not need to create any variables, its all static:
-* The log() function will print the text with this style: [DD/MM/YYYY HH:MM:SS] + "text".
+* The log() function print the text with this style: [DD/MM/YYYY HH:MM:SS] + "text".
 * The err() function is basically log() but for errors.
 * and debugLog() print to the console only when the program use the debug argument.
 
