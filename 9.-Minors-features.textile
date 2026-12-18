@@ -4,10 +4,11 @@ This page is for features in the library too small to have their own section, so
 *String pickFile()*: This is a static function in A2Utils, it opens an swing filechooser and return the path to the selected file. Here is an example of how it works:
 ```java
 import fr.acth2.a2util.logging.Logger;
+import fr.acth2.a2util.A2Utils;
 
 public class Test {
     public static void main(String[] args) throws Exception {
-        A2Utils.setup("test", args);
+        A2Utils.setup("test_client", args);
         String filePath = A2Utils.pickFile();
 
         Logger.log(filePath);
@@ -19,9 +20,11 @@ public class Test {
 *String getRandomSring(int length, boolean lowerCase)*: This function return a random String that can be configured by the user with the arguments (its length and if its a lowerCase output or not. Here an example of it:
 ```java
 import fr.acth2.a2util.logging.Logger;
+import fr.acth2.a2util.A2Utils;
+
 public class Test {
     public static void main(String[] args) throws Exception {
-        A2Utils.setup("test", args);
+        A2Utils.setup("test_client", args);
         String randomStr = A2Utils.getRandomString(31, true);
 
         Logger.log(randomStr);
@@ -33,14 +36,44 @@ public class Test {
 *void stopProgram(int exitCode)*: This function exit the program, the exit code is the first argument the dev give. I would use this function instead of the regular System.exit(int exitCode) as it closes and clean things up before exiting. Here an example of it:
 ```java
 import fr.acth2.a2util.logging.Logger;
+import fr.acth2.a2util.A2Utils;
 
 public class Test {
     public static void main(String[] args) throws Exception {
-        A2Utils.setup("test", args);
+        A2Utils.setup("test_client", args);
 
         Logger.log("Stopping");
         A2Utils.stopProgram(0);
         Logger.log("Im never running :(");
+    }
+}
+```
+
+***
+*String NULL_DEVICE()*: This function return the null device for linux: /dev/null or windows NUL:
+```java
+import fr.acth2.a2util.logging.Logger;
+import java.io.File;
+import fr.acth2.a2util.A2Utils;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        A2Utils.setup("test_client", args);
+        File fileNull = new File(A2Utils.NULL_DEVICE());
+    }
+}
+```
+
+***
+*Path getApplicationJar()*: This function return the path to the jar application:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.logging.Logger;
+
+public class Test {
+    public static void main(String[] args) {
+        A2Utils.setup("test_client", args);
+        Logger.log("Path to the jar is: " + A2Utils.getApplicationJar());
     }
 }
 ```
