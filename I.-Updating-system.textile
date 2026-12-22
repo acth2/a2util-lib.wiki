@@ -72,7 +72,6 @@ public class UpdateTest {
 ```
 
 From the updateManager you can get the clientSide and the serverSide, the clientSide dont have anything interesting as it just contains the program name and the version. But the serverSide is way more complicated it manages the requests to the server it is from him that you can get the _comment object content for example but you can also make custom requests using the fetchServerData function you can also check if the client is outdated or not, get the total numbers of available versions on the server, and the latest. Here is an example:
-
 ```java
 import fr.acth2.a2util.A2Utils;
 import fr.acth2.a2util.logging.Logger;
@@ -93,4 +92,4 @@ public class UpdateTest {
         while(true) {}
     }
 }
-``` 
+```
