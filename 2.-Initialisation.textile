@@ -4,11 +4,11 @@ To initialize the library, you need to call:
 
 ```java
 import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.themes.Theme;
 
 public class Example {
     public static void main(String[] args) {
-        boolean loadLaF = false, whiteMode = false;
-        A2Utils.setup("example", args, initLaF, whiteMode);
+        A2Utils.setup("example", args, Theme.WHITE);
     }
 }
 ```
@@ -25,4 +25,4 @@ public class Example {
 }
 ```
 
-bq. The unspecified arguments will be set to false by default.
+bq. The unspecified arguments will be set to false or null by default.
