@@ -59,10 +59,25 @@ import fr.acth2.a2util.A2Utils;
 public class Test {
     public static void main(String[] args) throws Exception {
         A2Utils.setup("test_client", args);
-        File fileNull = new File(A2Utils.NULL_DEVICE());
+        File nullDevice = new File(A2Utils.NULL_DEVICE());
     }
 }
 ```
+
+***
+*Path getApplicationJar()*: This function return the path to the jar application:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.logging.Logger;
+
+public class Test {
+    public static void main(String[] args) {
+        A2Utils.setup("test_client", args);
+        Logger.log("Path to the jar is: " + A2Utils.getApplicationJar());
+    }
+}
+```
+
 
 ***
 *Path getApplicationJar()*: This function return the path to the jar application:
