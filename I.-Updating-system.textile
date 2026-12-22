@@ -1,0 +1,95 @@
+This feature permit to update automatically the software on the user computer when starting it. *To achieve this you need a working web server*. The system consist to check on the server if the client version is the same as the latest if its not then it downloads the latest and an updater.jar program that replace the old jar and restart the new one.
+
+***
+*Step 1: Setting up the web server*:
+The updating system base itself on a json file on the root. Instead of modifying the file with hands a few scripts were made in the administration folder (to create a client / a version for a client). Do not forget to make this folder not visible in the web view.
+
+The server can provide versions for multiple servers at the same time with the client / version logic.
+You create a client for the software you want to update.
+
+bq. The server can provide versions for multiple servers at the same time with the client / version logic, you create a client for the software you want to update. It needs to be the same name as the first argument of setup in order to detect it.
+
+You need to create a client named after the software name you gived in the setup function of A2Utils and a version choosing if it needs to be the latest or no from a script inside the administration folder:
+```sh
+acth2@network0:/var/www/html/a2updater$ cd administration/
+acth2@network0:/var/www/html/a2updater/administration$ ls
+create_client.sh  create_version.sh  delete_client.sh  delete_version.sh  latest.jar
+acth2@network0:/var/www/html/a2updater/administration$ ./create_version.sh 
+Client: test_client
+Version number (ex: v0.1.2): v1.1.3
+Make it latest? (true/false): true
+File path: /path/to/the/jar
+acth2@network0:/var/www/html/a2updater/administration$ 
+```
+
+You can get the server global message _(_comment object to change in the json file if you are the server administrator)_ with the getServerInformation() in ServerSide.
+
+
+***
+*Step 2: Setting up the application*:
+Setting up the java application is fairly easy. You just need to in the setup specify the version of the current client and the server link like this:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.update.UpdateManager;
+
+import java.io.IOException;
+
+public class UpdateTest {
+    public static void main(String[] args) throws IOException {
+        A2Utils.setup("test_client", args, null, "v0.0.0", "https://acth2server.online/a2updater");
+        UpdateManager updateManager = A2Utils.getUpdateManager();
+
+        // The program itself is just an infinite loop.
+        while(true) {}
+    }
+}
+```
+
+You can also change various options such as auto updating the software, showing a popup or updating by itself without asking if there is a popup then how many seconds after startup should it be visible all of that can be set after setup and will take effect on the next start.
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.update.UpdateManager;
+
+import java.io.IOException;
+
+public class UpdateTest {
+    public static void main(String[] args) throws IOException {
+        A2Utils.setup("test_client", args, null, "v0.0.1", "https://acth2server.online/a2updater");
+        UpdateManager updateManager = A2Utils.getUpdateManager();
+
+        // It will check for update byitself
+        updateManager.setAutoUpdate(true);
+
+        // It will ask for update
+        updateManager.setAskUpdate(true);
+
+        // It will wait 30 seconds before making the popup visible
+        updateManager.setPopupDelay(30);
+
+        while(true) {}
+    }
+}
+```
+
+From the updateManager you can get the clientSide and the serverSide, the clientSide dont have anything interesting as it just contains the program name and the version. But the serverSide is way more complicated it manages the requests to the server it is from him that you can get the _comment object content for example but you can also make custom requests using the fetchServerData function you can also check if the client is outdated or not, get the total numbers of available versions on the server, and the latest. Here is an example:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.logging.Logger;
+import fr.acth2.a2util.update.UpdateManager;
+
+import java.io.IOException;
+
+public class UpdateTest {
+    public static void main(String[] args) throws IOException {
+        A2Utils.setup("test_client", args, null, "v0.0.1", "https://acth2server.online/a2updater");
+        UpdateManager updateManager = A2Utils.getUpdateManager();
+
+        Logger.log("Server message: " + updateManager.getServerSide().getServerInformation());
+        Logger.log("The latest version of the application is: " + updateManager.getServerSide().getLatestVersion());
+        Logger.log("The current version of the application is: " + updateManager.getClientSide().getVersion());
+        Logger.log("There are " + updateManager.getServerSide().getAvailableVersions() + " total versions of the application on the server.");
+
+        while(true) {}
+    }
+}
+``` 
