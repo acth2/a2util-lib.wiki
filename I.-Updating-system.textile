@@ -2,7 +2,7 @@ This feature permit to update automatically the software on the user computer wh
 
 ***
 *Step 1: Setting up the web server*:
-Download the updating web part from "here":https://github.com/acth2/a2updater/tree/master/web-server.
+Download the updating web part from "here":https://github.com/acth2/a2updater
 
 The updating system base itself on a json file on the root. Instead of modifying the file with hands a few scripts were made in the administration folder (to create a client / a version for a client). Do not forget to make this folder not visible in the web view.
 
