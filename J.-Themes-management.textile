@@ -1,0 +1,36 @@
+This section explain in more details how to set themes and how to create customs one as well as setting them up.
+A2Utils uses FlatLaf and by default applies a custom theme i made of a dark and white mode (the black text on dark gray etc. etc.) to set them up i've made an Enum called Theme that is called in the initialization of the software in setup().
+
+bq. Changing a theme requires a restart of the application for changes to take effect
+
+The Enum have 2 Presets being DARK and WHITE and have CUSTOM that is special in which i will explain its utility later in this page but firstly to use the easier two presets its very easy:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.themes.Theme;
+
+public class PanelTests {
+    public static void main(String[] args) {
+        A2Utils.setup("panel-test", args, Theme.DARK);
+    }
+}
+```
+
+To set a custom theme you need to setup Theme.CUSTOM as a variable and you also need to specify a path in which the .properties file of the theme is like such:
+```java
+import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.themes.Theme;
+
+public class PanelTests {
+    public static void main(String[] args) {
+        Theme customTheme = Theme.CUSTOM;
+        customTheme.setPath("themes/custom.properties");
+        A2Utils.setup("panel-test", args, customTheme);
+    }
+}
+```
+
+And that's all you have to do to setup your custom theme now i will show you how to create the custom theme in question. I will not be going in details as this is an external application:
+
+To create custom FlatLaf themes you need to use the FlatLaf Theme editor, you can download it "here":https://www.formdev.com/flatlaf/theme-editor.
+<img width="1500" height="725" alt="image" src="https://github.com/user-attachments/assets/f6a65a7c-b017-4e3c-b2f9-52c853a8e7a1" />
+On the left you have the properties file contect in which you are assisted during its creation _(by assisted i mean it show you the possible answers you can give and a color picker)_ and on the right side a preview panel and that's pretty much it. When your done you can just export the properties file and specify its location on the code and your theme will be used.
