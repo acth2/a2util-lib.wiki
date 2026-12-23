@@ -1,6 +1,6 @@
 Almost every elements of the library is in the main class A2Utils. **But to be able to use them, you need to initialize it first.**
 
-To initialize the library, you need to call:
+To initialize the library and setup the updating system you need:
 
 ```java
 import fr.acth2.a2util.A2Utils;
@@ -8,10 +8,12 @@ import fr.acth2.a2util.themes.Theme;
 
 public class Example {
     public static void main(String[] args) {
-        A2Utils.setup("example", args, Theme.WHITE);
+        A2Utils.setup("example", args, Theme.WHITE, "current_version", "https://update-server.link");
     }
 }
 ```
+
+If you are not using the library update system you can just not specify the two lasts arguments, you can also specify theme to null, the consequences are that no LaF will be loaded.
 
 You can alternatively call setup with:
 
