@@ -1,5 +1,5 @@
-Welcome back! Firstly you need to include the library in the project here an example for gradle, the latest version 8.12.2.
+Welcome back! Firstly you need to include the library in the project here an example for gradle, the latest version 8.13.2.
 Inside dependencies :
 ```gradle
-implementation("io.github.acth2:a2util-lib:8.12.2")
+implementation("io.github.acth2:a2util-lib:8.13.2")
 ```
